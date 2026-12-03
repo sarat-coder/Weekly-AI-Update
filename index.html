@@ -86,19 +86,55 @@ footer{margin-top:28px;color:var(--muted);font-size:13px}
   </section>
   <section class="page-section" id="blog" aria-labelledby="blog-heading">
     <h2 class="section-heading" id="blog-heading">From the blog</h2>
-    <p class="blog-intro">Context and practical ways to make sense of the week's AI and technology headlines.</p>
-    <article class="blog-card">
-      <p class="blog-meta">Reader's guide · 4 min read</p>
-      <h3>How to read an AI announcement</h3>
-      <p>AI announcements often combine a product launch, performance claims, and a roadmap in one story. Separating those pieces makes it easier to see what is available now and what still needs evidence.</p>
-      <h4>Start with what shipped</h4>
-      <p>Look for the release date, who can access the feature, supported regions, and any plan or hardware limits. A demo, a research preview, and a generally available product are different stages.</p>
-      <h4>Check how results were measured</h4>
-      <p>Benchmarks describe performance on a particular set of tasks under particular conditions. Read the evaluation details, compare like with like, and treat company-reported results as claims from the company unless an independent evaluation confirms them.</p>
-      <h4>Follow the source trail</h4>
-      <p>Prefer the original release notes, research paper, technical report, or regulator filing. A clear news summary should link to its sources and say when a detail is reported but not independently confirmed.</p>
-      <p>That is the approach used in this archive: concise takeaways, direct source links, and an explicit label when a report remains unconfirmed.</p>
-    </article>
+    <p class="blog-intro">Choose a topic to open a practical guide with primary sources and the limits of the available evidence.</p>
+    <div class="pick">
+      <label for="blogsel">Choose a blog topic</label>
+      <select id="blogsel" aria-controls="blog-content">
+        <option value="jev">Jev: TypeSafe AI's System One model</option>
+        <option value="wsp">Weight-space programming</option>
+      </select>
+    </div>
+    <div id="blog-content" aria-live="polite">
+      <article class="blog-card" data-blog-post="jev">
+        <p class="blog-meta">AI systems · 6 min read</p>
+        <h3>Jev: TypeSafe AI's System One model</h3>
+        <p><strong>In one sentence:</strong> Jev is designed to make bounded, typed decisions for software: give it a state and questions with defined answer shapes, and it returns choices, scores, or probabilities instead of a free-form answer.</p>
+        <h4>What “System One” means here</h4>
+        <p>TypeSafe announced Jev on September 15, 2026, as its first System One model. The name is inspired by the fast, intuitive side of the System 1 / System 2 distinction. In practice, the useful distinction is the interface: Jev is aimed at small decisions inside software, while a general language model is better suited to open-ended explanation and generation.</p>
+        <h4>How the decision interface works</h4>
+        <p>Your application supplies the context and defines the allowed answer types in advance. Jev returns a structured answer and probabilities; ordinary code can then apply thresholds, route a case, or ask for human review. This can make outputs easier to consume, but a valid type does not guarantee that the answer is factually correct.</p>
+        <h4>Where it may fit</h4>
+        <p>Think of tasks such as classifying a support request, routing a document, scoring a rubric, or checking whether a statement is supported. These are bounded decisions with a finite set of acceptable outputs. Use a generative model when the task needs open-ended writing or a response space you cannot define up front.</p>
+        <h4>What to watch for</h4>
+        <p>An independent evaluation tested Jev version 1.13.0 across 37 datasets and 346,009 requests. It reported strong results on several benchmarks, while also finding weaker performance on low-resource languages, noisy or fine-grained labels, and rubric judgments. The authors also found limits in sequential decision tasks. These results apply to the tested version and settings; they do not establish performance on every production workflow.</p>
+        <p><strong>Practical lesson:</strong> measure accuracy and calibration on your own data, set thresholds using held-out examples, and send uncertain or high-impact cases to a person.</p>
+        <h4>Primary reading</h4>
+        <ul class="quick paper-links">
+          <li><a href="https://typesafe.ai/blog/introducing-system-one-models-and-jev" target="_blank" rel="noopener noreferrer">TypeSafe AI's Jev launch announcement · September 15, 2026</a></li>
+          <li><a href="https://arxiv.org/abs/2609.37647" target="_blank" rel="noopener noreferrer">Independent paper: Evaluating and Benchmarking the System One Model Jev · arXiv</a></li>
+        </ul>
+        <p class="blog-intro">The arXiv paper is an independent evaluation of Jev, not a paper authored by TypeSafe AI. TypeSafe's announcement contains the company's product description and claims.</p>
+      </article>
+      <article class="blog-card" data-blog-post="wsp" hidden>
+        <p class="blog-meta">Machine learning · 7 min read</p>
+        <h3>Weight-space programming: treating weights as editable programs</h3>
+        <p><strong>In one sentence:</strong> Weight-space programming (WSP) uses executable code to inspect, construct, or modify a neural network's parameter values directly, instead of relying only on gradient-based training to change the model.</p>
+        <h4>The basic idea</h4>
+        <p>A model's weights encode computations learned during training. In WSP, a programming agent receives a task description and access to a network's weights, then writes a small program that makes a targeted change. The edited network performs the new task at inference time; it does not need the language model that authored the weight program to answer each later query.</p>
+        <h4>What the WeightCode paper adds</h4>
+        <p>The WeightCode framework studies reusable weight programs: code is written to construct an update from a network's current weights and the new task information. The authors report experiments spanning command composition, a new navigation action, and image robustness. They report that some programs transferred when rerun on independently trained Vision Transformers, while copying a fixed set of changed values did not retain the same benefit.</p>
+        <h4>Why this is different from fine-tuning</h4>
+        <p>Fine-tuning adjusts parameters through an optimization process, typically using gradients and training examples. WSP instead makes the edit itself an explicit program. That can make a change inspectable and reusable, but it does not make the change automatically safe, general, or easy to discover.</p>
+        <h4>How to evaluate a weight program</h4>
+        <p>Check the target behavior on held-out data, test whether existing capabilities regress, and rerun the program on separate model checkpoints. Record which parameters it changes and compare against simple controls. Treat reported gains as experiment-specific until independent work reproduces them.</p>
+        <p><strong>Practical lesson:</strong> think of WSP as a research direction for explicit model edits, not a drop-in replacement for training or a guarantee that an AI can reliably rewrite any network.</p>
+        <h4>Primary reading</h4>
+        <ul class="quick paper-links">
+          <li><a href="https://arxiv.org/abs/2611.25476" target="_blank" rel="noopener noreferrer">WeightCode: Installing New Capabilities into Neural Networks via Weight-Space Programming · arXiv preprint</a></li>
+        </ul>
+        <p class="blog-intro">WeightCode is an arXiv preprint. The reported results are the authors' experiments and should be read with their task setups and comparison baselines.</p>
+      </article>
+    </div>
   </section>
   <footer>Items marked "Unconfirmed" come from secondary reports. Check the linked source before you rely on them.</footer>
 </div>
@@ -178,6 +214,14 @@ footer{margin-top:28px;color:var(--muted);font-size:13px}
     try{docs=JSON.parse(document.getElementById('editions-data').textContent);}catch(e){docs=[];}
     render(docs.map(function(x){return {id:x.date,exists:true,data:function(){return x;}};}));
   })();
+
+  var blogsel=document.getElementById('blogsel');
+  function showBlogPost(){
+    var posts=document.querySelectorAll('[data-blog-post]');
+    posts.forEach(function(post){post.hidden=post.getAttribute('data-blog-post')!==blogsel.value;});
+  }
+  blogsel.addEventListener('change',showBlogPost);
+  showBlogPost();
 })();
 </script>
 
