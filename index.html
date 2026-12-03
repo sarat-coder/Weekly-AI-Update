@@ -123,6 +123,9 @@ footer{margin-top:28px;color:var(--muted);font-size:13px}
         <p>A model's weights encode computations learned during training. In WSP, a programming agent receives a task description and access to a network's weights, then writes a small program that makes a targeted change. The edited network performs the new task at inference time; it does not need the language model that authored the weight program to answer each later query.</p>
         <h4>What the WeightCode paper adds</h4>
         <p>The WeightCode framework studies reusable weight programs: code is written to construct an update from a network's current weights and the new task information. The authors report experiments spanning command composition, a new navigation action, and image robustness. They report that some programs transferred when rerun on independently trained Vision Transformers, while copying a fixed set of changed values did not retain the same benefit.</p>
+        <h4>Example: Astra edits Qwen's weights</h4>
+        <p>In an experiment described by the original authors, GPT-6 Astra used a Python kernel and forward-pass feedback to inspect Qwen3.5-0.8B, with no gradients or training loop. The authors report that Astra traced repeated reasoning loops to a direction in the MLP outputs of layers 15 and 19, then subtracted that direction from 64 output columns in each layer: 131,072 weights, about 0.016% of the model. On their evaluation, MATH-500 rose from 7.9% to 48.1%, while GSM8K rose from 13.8% to 67.1%.</p>
+        <p>The caveat matters: the authors also tried a smaller Gemma model that did not loop much, and Astra could not meaningfully improve its math score. Their interpretation is that this edit removed an obstacle that hid an existing ability; it did not create a missing math skill. These are author-reported experimental results, not independent replication.</p>
         <h4>Why this is different from fine-tuning</h4>
         <p>Fine-tuning adjusts parameters through an optimization process, typically using gradients and training examples. WSP instead makes the edit itself an explicit program. That can make a change inspectable and reusable, but it does not make the change automatically safe, general, or easy to discover.</p>
         <h4>How to evaluate a weight program</h4>
@@ -130,9 +133,10 @@ footer{margin-top:28px;color:var(--muted);font-size:13px}
         <p><strong>Practical lesson:</strong> think of WSP as a research direction for explicit model edits, not a drop-in replacement for training or a guarantee that an AI can reliably rewrite any network.</p>
         <h4>Primary reading</h4>
         <ul class="quick paper-links">
+          <li><a href="https://rikiyat.github.io/blog/weight-space-programming/" target="_blank" rel="noopener noreferrer">Original authors' write-up: Sparks of Weight-Space Programming · includes the Astra/Qwen experiment</a></li>
           <li><a href="https://arxiv.org/abs/2611.25476" target="_blank" rel="noopener noreferrer">WeightCode: Installing New Capabilities into Neural Networks via Weight-Space Programming · arXiv preprint</a></li>
         </ul>
-        <p class="blog-intro">WeightCode is an arXiv preprint. The reported results are the authors' experiments and should be read with their task setups and comparison baselines.</p>
+        <p class="blog-intro">The Astra/Qwen example is from the authors' experimental write-up. WeightCode is a separate arXiv preprint on reusable weight programs; consider each result in the context of its specific task setup and baselines.</p>
       </article>
     </div>
   </section>
