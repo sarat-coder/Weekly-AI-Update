@@ -53,6 +53,17 @@ ul.quick a{color:var(--fg);text-underline-offset:3px}
 .pick select{font:inherit;font-weight:600;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 12px;width:100%;max-width:100%}
 .pick select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .empty{background:var(--surface);border:1px dashed var(--line);border-radius:10px;padding:24px;color:var(--muted)}
+.section-nav{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 28px}
+.section-nav a{display:inline-block;padding:7px 12px;border:1px solid var(--line);border-radius:999px;color:var(--fg);text-decoration:none;font-size:13px;font-weight:600}
+.section-nav a:hover,.section-nav a:focus-visible{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.page-section{scroll-margin-top:20px;margin-top:28px}
+.section-heading{font-family:var(--f-display);font-size:22px;letter-spacing:-.01em;text-transform:none;color:var(--fg);margin:0 0 12px}
+.blog-intro{color:var(--muted);margin:0 0 14px}
+.blog-card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px;margin:0 0 14px}
+.blog-meta{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:700;margin:0 0 6px}
+.blog-card h3{font-family:var(--f-display);font-size:20px;line-height:1.25;margin:0 0 10px}
+.blog-card p{margin:8px 0;color:var(--muted)}
+.blog-card h4{font-family:var(--f-display);font-size:15px;margin:16px 0 4px}
 footer{margin-top:28px;color:var(--muted);font-size:13px}
 @media (max-width:440px){h1{font-size:28px}.ed-range{white-space:normal}details.ed>summary{flex-direction:column;gap:2px}}
 </style>
@@ -62,10 +73,33 @@ footer{margin-top:28px;color:var(--muted);font-size:13px}
     <h1>AI Weekly Archive</h1>
     <p class="sub">The week in AI and tech, short and clear. One card per Monday edition.</p>
     <div class="meta"><span class="pill" id="count">0 editions</span><span>New edition added every Monday</span></div>
+    <nav class="section-nav" aria-label="Page sections">
+      <a href="#news">Weekly news</a>
+      <a href="#blog">Blog</a>
+    </nav>
   </header>
-  <div class="pick"><label for="edsel">Choose a week</label><select id="edsel" disabled><option>Loading...</option></select></div>
-  <p id="status" role="status">Loading editions...</p>
-  <main id="list"></main>
+  <section class="page-section" id="news" aria-labelledby="news-heading">
+    <h2 class="section-heading" id="news-heading">Weekly news</h2>
+    <div class="pick"><label for="edsel">Choose a week</label><select id="edsel" disabled><option>Loading...</option></select></div>
+    <p id="status" role="status">Loading editions...</p>
+    <main id="list"></main>
+  </section>
+  <section class="page-section" id="blog" aria-labelledby="blog-heading">
+    <h2 class="section-heading" id="blog-heading">From the blog</h2>
+    <p class="blog-intro">Context and practical ways to make sense of the week's AI and technology headlines.</p>
+    <article class="blog-card">
+      <p class="blog-meta">Reader's guide · 4 min read</p>
+      <h3>How to read an AI announcement</h3>
+      <p>AI announcements often combine a product launch, performance claims, and a roadmap in one story. Separating those pieces makes it easier to see what is available now and what still needs evidence.</p>
+      <h4>Start with what shipped</h4>
+      <p>Look for the release date, who can access the feature, supported regions, and any plan or hardware limits. A demo, a research preview, and a generally available product are different stages.</p>
+      <h4>Check how results were measured</h4>
+      <p>Benchmarks describe performance on a particular set of tasks under particular conditions. Read the evaluation details, compare like with like, and treat company-reported results as claims from the company unless an independent evaluation confirms them.</p>
+      <h4>Follow the source trail</h4>
+      <p>Prefer the original release notes, research paper, technical report, or regulator filing. A clear news summary should link to its sources and say when a detail is reported but not independently confirmed.</p>
+      <p>That is the approach used in this archive: concise takeaways, direct source links, and an explicit label when a report remains unconfirmed.</p>
+    </article>
+  </section>
   <footer>Items marked "Unconfirmed" come from secondary reports. Check the linked source before you rely on them.</footer>
 </div>
 
