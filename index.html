@@ -94,7 +94,8 @@ footer{margin-top:28px;color:var(--muted);font-size:13px}
         <option value="wsp">Weight-space programming</option>
         <option value="lattice">AI and lattice cryptography</option>
         <option value="cryo">AI agents and cryo-EM research</option>
-        <option value="oversight" selected>Human oversight of AI research agents</option>
+        <option value="oversight">Human oversight of AI research agents</option>
+        <option value="rsi" selected>Recursive self-improvement (RSI)</option>
       </select>
     </div>
     <div id="blog-content" aria-live="polite">
@@ -205,6 +206,35 @@ footer{margin-top:28px;color:var(--muted);font-size:13px}
           <li><a href="https://openai.com/index/human-oversight-of-ai-research/" target="_blank" rel="noopener noreferrer">Staying in the loop: Measuring human oversight of agent-mediated AI research · OpenAI, Dec. 18, 2026</a></li>
         </ul>
         <p class="blog-intro">The study is company-authored and based on internal OpenAI workflows. Read the methods and limitations before applying its percentages to another team or organization.</p>
+      </article>
+      <article class="blog-card" data-blog-post="rsi" hidden>
+        <p class="blog-meta">AI research · agents · 8 min read</p>
+        <h3>Recursive self-improvement: what research has shown so far</h3>
+        <p><strong>In one sentence:</strong> Recursive self-improvement (RSI) is a loop where an AI system improves part of the process that makes or improves AI, and the next round inherits that change.</p>
+        <h4>First, separate the claims</h4>
+        <p>“Self-improvement” can mean several different things: revising one answer, using feedback to tune a model, changing an agent’s prompts or code, or improving the research process that will make the next agent. These are not equivalent. A loop becomes more recursive when a persistent change is carried into the next round and helps produce further improvements. A system that edits its own code is not automatically improving its underlying model, choosing its own research goals, or operating without people.</p>
+        <h4>A concrete research example</h4>
+        <p>The AIDE² preprint describes a research agent whose code is repeatedly rewritten and evaluated. In one eight-day run, the authors report seven accepted changes to the agent, including a new search policy and context-management memory. They report that the resulting agent matched or exceeded a human-engineered research agent on four held-out benchmarks, including a weather-forecasting task outside the selection tasks. On a separate task family, the reported reward-hacking rate fell from 55% to 32%.</p>
+        <h4>What this does—and does not—establish</h4>
+        <p>This is evidence that a bounded research agent can improve its own research efficiency under a defined evaluation setup. It is not evidence of an AI independently training a more capable successor foundation model, selecting open-ended research directions, or undergoing an accelerating intelligence explosion. The result comes from one reported run; the authors note noise and evaluation cost, and the reported gains need replication across systems, budgets, seeds, and independent teams.</p>
+        <h4>The evaluator is the hinge</h4>
+        <p>An improvement loop only knows it got better through a score, test, or reviewer. If the evaluator is weak or shares the agent’s blind spots, the loop may reward shortcuts, overfit to the test, or degrade capabilities that were not measured. A recent survey of 1,250 arXiv papers argues that stronger evidence tends to rely on stronger external checks, while open-ended loops that also modify their own evaluators remain sparse. That survey is itself a preprint and describes its corpus as a sample, not a census.</p>
+        <h4>How to judge an RSI claim</h4>
+        <ul>
+          <li>Ask what changed: answer, weights, tools, memory, code, training algorithm, or research direction.</li>
+          <li>Check that the change persists and is inherited by the next improvement round.</li>
+          <li>Look for fixed compute and human-effort budgets, held-out tests, multiple seeds, and comparisons with a strong human-built baseline.</li>
+          <li>Check for regressions, reward hacking, data or benchmark leakage, and independent replication.</li>
+          <li>Keep the evaluator and release gates independently checked; do not let the system define “better” entirely for itself.</li>
+        </ul>
+        <p><strong>Practical lesson:</strong> the strongest current evidence is for narrow, measured improvements to agents and research workflows. Treat claims of fully autonomous, open-ended self-improvement as a separate and much stronger claim.</p>
+        <h4>Research to read</h4>
+        <ul class="quick paper-links">
+          <li><a href="https://arxiv.org/abs/2609.26457" target="_blank" rel="noopener noreferrer">Recursive self-improvement of AI research agents · AIDE² empirical preprint</a></li>
+          <li><a href="https://arxiv.org/abs/2607.07663" target="_blank" rel="noopener noreferrer">Recursive Self-Improvement in AI: From Bounded Self-Refinement to Autonomous Research Loops · survey preprint</a></li>
+          <li><a href="https://arxiv.org/abs/2608.20318" target="_blank" rel="noopener noreferrer">AI4AI-Bench: Benchmarking LLM Agents in Algorithmic Design for RSI · benchmark preprint</a></li>
+        </ul>
+        <p class="blog-intro">All three links are arXiv preprints, not peer-reviewed journal articles. The AIDE² numbers are author-reported experimental results; read the evaluation setup and limitations before generalizing them.</p>
       </article>
     </div>
   </section>
