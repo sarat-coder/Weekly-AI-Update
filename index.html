@@ -95,7 +95,8 @@ footer{margin-top:28px;color:var(--muted);font-size:13px}
         <option value="lattice">AI and lattice cryptography</option>
         <option value="cryo">AI agents and cryo-EM research</option>
         <option value="oversight">Human oversight of AI research agents</option>
-        <option value="rsi" selected>Recursive self-improvement (RSI)</option>
+        <option value="rsi">Recursive self-improvement (RSI)</option>
+        <option value="mitnc" selected>MIT + NO CLAUDE License (MITNC-1.0)</option>
       </select>
     </div>
     <div id="blog-content" aria-live="polite">
@@ -235,6 +236,35 @@ footer{margin-top:28px;color:var(--muted);font-size:13px}
           <li><a href="https://arxiv.org/abs/2608.20318" target="_blank" rel="noopener noreferrer">AI4AI-Bench: Benchmarking LLM Agents in Algorithmic Design for RSI · benchmark preprint</a></li>
         </ul>
         <p class="blog-intro">All three links are arXiv preprints, not peer-reviewed journal articles. The AIDE² numbers are author-reported experimental results; read the evaluation setup and limitations before generalizing them.</p>
+      </article>
+      <article class="blog-card" data-blog-post="mitnc" hidden>
+        <p class="blog-meta">AI policy · software licensing · 6 min read</p>
+        <h3>MIT + NO CLAUDE License (MITNC-1.0): what it permits and restricts</h3>
+        <p><strong>In one sentence:</strong> MITNC-1.0 is a custom license with MIT-style permissions for most users, while explicitly excluding Anthropic and specified related uses from those permissions.</p>
+        <h4>What is it?</h4>
+        <p>The Shop published the license in its public GitHub repository on December 19, 2026. Its name resembles the familiar MIT License, but MITNC-1.0 is a distinct, custom set of terms. The repository says it is intended to let people copy, modify, distribute, and sell covered work while withholding those permissions from Anthropic, PBC and the related activities defined in the license.</p>
+        <h4>Why was it proposed?</h4>
+        <p>The project frames the license as a response to Anthropic’s December 18, 2026 announcement of safeguards that may block some public Claude use for LLM pretraining research. That connection is the project author’s stated motivation; it does not change the wording or scope of Anthropic’s policy.</p>
+        <h4>What the exception means</h4>
+        <p>The license’s central feature is its exclusion of Anthropic and the uses it specifies, including certain training, evaluation, and product activities. The exact scope depends on the full license text and how it applies to a particular work and jurisdiction. “MIT-style” describes some of its broad permissions; it does not make the license the standard MIT License.</p>
+        <h4>Is it open source?</h4>
+        <p>The repository identifies the license as “Other” and describes MITNC-1.0 as source-available, not open source under the Open Source Definition. That distinction matters: the Open Source Definition says a license must not discriminate against a person or group of persons, while MITNC-1.0 expressly names an excluded organization. It is therefore not an OSI-approved open-source license.</p>
+        <h4>What should developers check?</h4>
+        <ul>
+          <li>Read the full license and identify exactly which files and contributions it covers.</li>
+          <li>Check upstream and third-party components; one project’s license cannot erase the terms attached to other people’s work.</li>
+          <li>Confirm your distribution, dependency, and commercial-use requirements. A custom restriction can make a project unsuitable for some open-source ecosystems.</li>
+          <li>Ask a qualified lawyer about enforceability and obligations in your jurisdiction before adopting it for an important project.</li>
+        </ul>
+        <p><strong>Practical lesson:</strong> treat MITNC-1.0 as a custom, source-available license with an explicit organization-specific restriction. Do not assume it is interchangeable with MIT or that its intended restriction has been tested in court.</p>
+        <h4>Primary sources</h4>
+        <ul class="quick paper-links">
+          <li><a href="https://github.com/the-shop/mitnc" target="_blank" rel="noopener noreferrer">The Shop’s MITNC-1.0 repository and README</a></li>
+          <li><a href="https://github.com/the-shop/mitnc/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Full MITNC-1.0 license text</a></li>
+          <li><a href="https://www.anthropic.com/news/expanding-safeguards-ai-research" target="_blank" rel="noopener noreferrer">Anthropic: Expanding safeguards for AI research, Dec. 18, 2026</a></li>
+          <li><a href="https://opensource.org/osd" target="_blank" rel="noopener noreferrer">Open Source Initiative: Open Source Definition</a></li>
+        </ul>
+        <p class="blog-intro">Educational summary only, not legal advice. Read the linked license itself before using or redistributing covered work.</p>
       </article>
     </div>
   </section>
